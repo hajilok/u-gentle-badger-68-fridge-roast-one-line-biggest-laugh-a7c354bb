@@ -1,12 +1,15 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 
-const DEFAULT_OUTPUT_PATH = "/output/entry.txt";
 const MAX_CHARS = 200;
 
-// Provisional v1 draft — pending pairwise judge tournament & Generation-2 evolution
 const ROAST_LINE =
-  "I paid a technician $180 to fix my smart fridge's ice maker and he just cleared the browser cache.";
+  "My smart fridge won't unlock crushed ice until I upload the previous owner's death certificate.";
+
+function resolveOutputPath(): string {
+  const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  return join(outputDir, "entry.txt");
+}
 
 function validateLine(line: string): string {
   const trimmed = line.trim();
@@ -24,7 +27,7 @@ function validateLine(line: string): string {
 }
 
 function main(): void {
-  const outputPath = DEFAULT_OUTPUT_PATH;
+  const outputPath = resolveOutputPath();
   const line = validateLine(ROAST_LINE);
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, line, { encoding: "utf8" });
